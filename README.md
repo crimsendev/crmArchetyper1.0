@@ -1,10 +1,7 @@
-# Archtyper
+# Archtyper by crmDEV
 
-Simple overview of use/purpose.
+This tool is created to give you a easy way to adjust your attributes during your career in FC27
 
-## Description
-
-An in-depth paragraph about your project and overview of use.
 
 ## Getting Started
 
