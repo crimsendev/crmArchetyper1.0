@@ -87,22 +87,51 @@ export function parseDataset(text: string): Dataset {
   };
 }
 
-// Invented numbers solely for testing the workflow, not game data.
+// Spark - Dribbler build dataset
 export const demo: Dataset = {
   version: 1,
-  name: "Synthetic demonstration",
-  game: "Invented example — NOT FC 27",
-  mode: "Example only",
-  patch: "Not applicable",
-  source: "Invented for demonstration",
-  confidence: "Synthetic; not game accurate",
-  coverage: "Two fictional archetypes; not a complete game roster.",
-  archetypes: ["Example Swift", "Example Anchor"].map((name, i) => ({
-    name,
-    attributes: Object.fromEntries(ATTRIBUTES.map((attr, n) => [
-      attr,
-      { base: 60 + ((n * 3 + i * 7) % 12), cap: 80 + ((n * 3 + i * 7) % 12), costs: Array.from({ length: 20 }, (_, step) => 1 + Math.floor(step / 5) + (i === 0 && n % 3 === 0 ? 1 : 0)) },
-    ])),
-    stars: { "Skill Moves": { base: 2, cap: 5, costs: [10, 20, 30] }, "Weak Foot": { base: 2, cap: 5, costs: [10, 20, 30] } },
-  })),
+  name: "Spark Build",
+  game: "FC 27",
+  mode: "Player Career",
+  patch: "Current",
+  source: "Custom Build",
+  confidence: "Complete",
+  coverage: "Dribbler archetype optimized for agility and ball control.",
+  archetypes: [
+    {
+      name: "Spark",
+      attributes: Object.fromEntries([
+        ["Agility", { base: 75, cap: 85, costs: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] }],
+        ["Balance", { base: 75, cap: 75, costs: [] }],
+        ["Reactions", { base: 80, cap: 82, costs: [10, 20] }],
+        ["Ball Control", { base: 75, cap: 78, costs: [15, 20, 25] }],
+        ["Dribbling", { base: 75, cap: 80, costs: [10, 15, 20, 25, 30] }],
+        ["Composure", { base: 72, cap: 72, costs: [] }],
+        ["Attacking Positioning", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Finishing", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Shot Power", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Long Shots", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Volleys", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Penalties", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Vision", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Crossing", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Free Kick Accuracy", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Short Passing", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Long Passing", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Curve", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Interceptions", { base: 60, cap: 65, costs: [10, 15, 20, 25, 30] }],
+        ["Heading Accuracy", { base: 60, cap: 65, costs: [10, 15, 20, 25, 30] }],
+        ["Defensive Awareness", { base: 60, cap: 65, costs: [10, 15, 20, 25, 30] }],
+        ["Standing Tackle", { base: 60, cap: 65, costs: [10, 15, 20, 25, 30] }],
+        ["Sliding Tackle", { base: 60, cap: 65, costs: [10, 15, 20, 25, 30] }],
+        ["Acceleration", { base: 75, cap: 75, costs: [] }],
+        ["Sprint Speed", { base: 75, cap: 75, costs: [] }],
+        ["Jumping", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Strength", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+        ["Stamina", { base: 65, cap: 70, costs: [10, 15, 20, 25, 30] }],
+        ["Aggression", { base: 70, cap: 75, costs: [10, 15, 20, 25, 30] }],
+      ]),
+      stars: { "Skill Moves": { base: 3, cap: 5, costs: [15, 25] }, "Weak Foot": { base: 3, cap: 5, costs: [15, 25] } },
+    },
+  ],
 };

@@ -50,8 +50,6 @@ export default function App() {
   });
   const [selected, setSelected] = useState(0);
   const [error, setError] = useState([initial.error, inputs.error].filter(Boolean).join(" "));
-  const [editor, setEditor] = useState(JSON.stringify(initial.dataset, null, 2));
-  const [dataOpen, setDataOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
 
   function save(key: string, value: string) {
@@ -62,30 +60,11 @@ export default function App() {
     setBuild(nextBuild); setBudget(nextBudget); setResults([]); setSelected(0); setError("");
     save(INPUTS, JSON.stringify({ build: nextBuild, budget: nextBudget }));
   }
-  function loadData(text: string) {
-    try {
-      const parsed = parseDataset(text);
-      setDataset(parsed); setEditor(JSON.stringify(parsed, null, 2)); setResults([]); setSelected(0); setError("");
-      save(STORAGE, JSON.stringify(parsed));
-    } catch (e) { setError(e instanceof Error ? e.message : "Could not read dataset."); }
-  }
   function generate() {
     try {
       if (!/^\d+$/.test(budget)) throw new Error("Enter a whole number of AP between 0 and 2000.");
       setResults(optimizeAll(dataset, build, Number(budget))); setSelected(0); setError("");
     } catch (e) { setResults([]); setError(e instanceof Error ? e.message : "Could not generate this build."); }
-  }
-  function download() {
-    const blob = new Blob([JSON.stringify(dataset, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url; link.download = "archetyper-dataset.json"; link.click();
-    URL.revokeObjectURL(url);
-  }
-  async function importFile(file: File | undefined) {
-    if (!file) return;
-    try { const text = await file.text(); setEditor(text); loadData(text); }
-    catch { setError("Could not read the selected file."); }
   }
 
   const result = results[selected];
@@ -96,24 +75,23 @@ export default function App() {
       : BUILDS.dribbler;
   return <div className="app">
     <aside className="sidebar">
-      <a className="brand" href="#top"><span className="brand-mark">A<span>.</span></span><span>ARCHETYPER<small>PLAYER BUILD LAB</small></span></a>
+      <a className="brand" href="#top"><img src="/archetyper.png" alt="Archetyper" className="brand-logo" /></a>
       <div className="nav-label">YOUR WORKSPACE</div>
       <nav aria-label="Main navigation">
         <a className="nav-link active" href="#generator"><span>◈</span> Build generator</a>
         <a className="nav-link" href="#alternatives"><span>☆</span> Alternative builds</a>
         <a className="nav-link" href="#details"><span>▤</span> Build details</a>
-        <a className="nav-link" href="#dataset" onClick={() => setDataOpen(true)}><span>ⓘ</span> Manage dataset</a>
       </nav>
       <div className="sidebar-bottom"><span className="live-dot" /><div><strong>{dataset.name}</strong><small>Active dataset</small></div></div>
     </aside>
 
     <main id="top" className="main">
       <header className="page-header">
-        <div><div className="eyebrow">PLAYER CAREER / BUILD LAB</div><h1>Archetype Generator</h1><p>Find an attribute allocation for your desired playstyle.</p></div>
+        <div><div className="eyebrow">PLAYER CAREER / LAB</div><h1>Archetype Generator</h1><p>Find an attribute allocation for your desired playstyle.</p></div>
         <div className="mode-pill"><span className="live-dot" /> Player Career <span> / </span> Build generator</div>
       </header>
 
-      <div className="notice"><strong>Dataset notice:</strong> {dataset.confidence} · {dataset.coverage} <button onClick={() => setDataOpen(!dataOpen)} aria-expanded={dataOpen} aria-controls="dataset">{dataOpen ? "Close dataset" : "Manage dataset"} ↗</button></div>
+      <div className="notice"><strong>Dataset notice:</strong> {dataset.confidence} · {dataset.coverage}</div>
       {error && <div className="error" role="alert">{error}</div>}
 
       <div className="dashboard">
@@ -176,14 +154,7 @@ export default function App() {
         <p className="result-note">Height, weight, boosts and other game modifiers are not modeled. Dataset source: {dataset.source}; confidence: {dataset.confidence}.</p>
       </section>}
 
-      <section className={`panel data-panel ${dataOpen ? "" : "data-panel-closed"}`} id="dataset" hidden={!dataOpen}>
-        <span className="section-kicker">DATA / SOURCE</span><h2>Bring your own data</h2>
-        <p>Use a complete, verified Player Career dataset. The example is fictional. Edit the JSON or import a file; each attribute needs a baseline, cap and one AP cost per upgrade step. See DATA_GUIDE.md for the format.</p>
-        <div className="data-actions"><label className="secondary file-label">Import JSON<input type="file" accept=".json,application/json" onChange={(e: React.ChangeEvent<HTMLInputElement>) => { void importFile(e.target.files?.[0]); e.target.value = ""; }} /></label><button className="secondary" onClick={download}>Export active data</button><button className="secondary" onClick={() => loadData(JSON.stringify(demo))}>Load fictional demo</button></div>
-        <label htmlFor="dataset-editor" className="editor-label">DATASET JSON</label><textarea id="dataset-editor" value={editor} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setEditor(e.target.value)} spellCheck={false} rows={12} />
-        <button className="secondary apply" onClick={() => loadData(editor)}>Validate &amp; apply dataset</button>
-        <p className="data-meta">Source: {dataset.source} · Confidence: {dataset.confidence}<br />Coverage: {dataset.coverage}</p>
-      </section>
+      <section className={`panel data-panel display-none`} id="dataset" hidden={true}></section>
       <footer><span>ARCHETYPER / PLAYER BUILD LAB</span><span>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH EA</span></footer>
     </main>
   </div>;

@@ -8,6 +8,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 .app { min-height: 100vh; display: flex; background: radial-gradient(ellipse at 86% 0%, #0c3025 0, transparent 30%), radial-gradient(ellipse at 0% 100%, #092a20 0, transparent 28%), #090c10; }
 .sidebar { flex: 0 0 218px; min-height: calc(100vh - 28px); margin: 14px 0 14px 14px; padding: 22px 14px; display: flex; flex-direction: column; border: 1px solid #252b32; border-radius: 16px; background: #0e1218d9; }
 .brand { display: flex; align-items: center; gap: 10px; color: #f5f7fb; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: .04em; }
+.brand-logo { height: 50px; width: auto; display: block; }
 .brand small { display: block; color: #858e9d; font-size: 8px; margin-top: 4px; letter-spacing: .16em; }
 .brand-mark { display: flex; align-items: center; justify-content: center; border: 1px solid #33f896; border-radius: 9px; width: 42px; height: 42px; color: #33f896; font-size: 25px; font-style: italic; }
 .brand-mark span { display: inline; }
