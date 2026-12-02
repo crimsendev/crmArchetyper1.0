@@ -71,15 +71,15 @@ function solve(archetype: Archetype, build: BuildId, budget: number, includeStar
   return { archetype: archetype.name, score: best.score, spent, rows: best.rows, compared: [], starsIncluded: includeStars };
 }
 
-export function optimize(data: Dataset, build: BuildId, budget: number): Result {
+export function optimizeAll(data: Dataset, build: BuildId, budget: number): Result[] {
   if (!Number.isSafeInteger(budget) || budget < 0 || budget > 2000) throw new Error("AP must be a whole number between 0 and 2000.");
   const includeStars = data.archetypes.every(a => a.stars !== undefined);
-  let best: Result | undefined;
-  for (const archetype of data.archetypes) {
-    const result = solve(archetype, build, budget, includeStars);
-    if (!best || result.score > best.score || (result.score === best.score && result.spent < best.spent)) best = result;
-  }
-  if (!best) throw new Error("The dataset has no archetypes.");
-  best.compared = data.archetypes.map(a => a.name);
-  return best;
+  if (!data.archetypes.length) throw new Error("The dataset has no archetypes.");
+  const compared = data.archetypes.map(a => a.name);
+  return data.archetypes.map(archetype => ({ ...solve(archetype, build, budget, includeStars), compared }))
+    .sort((a, b) => b.score - a.score || a.spent - b.spent);
+}
+
+export function optimize(data: Dataset, build: BuildId, budget: number): Result {
+  return optimizeAll(data, build, budget)[0];
 }

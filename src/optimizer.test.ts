@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ATTRIBUTES, demo, parseDataset, type Archetype, type Dataset } from "./data";
-import { optimize } from "./optimizer";
+import { ATTRIBUTES, demo, parseDataset, type Archetype, type Dataset, type Upgrade } from "./data";
+import { optimize, optimizeAll } from "./optimizer";
 
 function fixture(): Dataset {
-  const attributes = Object.fromEntries(ATTRIBUTES.map(name => [name, { base: 60, cap: 60, costs: [] }]));
+  const attributes: Record<string, Upgrade> = Object.fromEntries(ATTRIBUTES.map(name => [name, { base: 60, cap: 60, costs: [] }]));
   attributes["Ball Control"] = { base: 60, cap: 62, costs: [2, 1] };
   attributes.Dribbling = { base: 60, cap: 61, costs: [2] };
   return {
@@ -65,9 +65,23 @@ describe("optimizer", () => {
     const data = structuredClone(demo);
     expect(optimize(data, "dribbler", 20).starsIncluded).toBe(true);
     delete data.archetypes[0].stars;
-    const result = optimize(data, "dribbler", 20);
-    expect(result.starsIncluded).toBe(false);
-    expect(result.rows.some(row => row.star)).toBe(false);
+    const results = optimizeAll(data, "dribbler", 20);
+    expect(results.every(result => !result.starsIncluded)).toBe(true);
+    expect(results.every(result => !result.rows.some(row => row.star))).toBe(true);
+  });
+  it("returns all optimized archetypes in rank order, preserving dataset order on ties", () => {
+    const data = fixture();
+    const same = structuredClone(data.archetypes[0]);
+    same.name = "B";
+    data.archetypes.push(same);
+    expect(optimizeAll(data, "dribbler", 3).map(result => result.archetype)).toEqual(["A", "B"]);
+    data.archetypes[1].attributes.Dribbling.base = 61;
+    data.archetypes[1].attributes.Dribbling.cap = 61;
+    data.archetypes[1].attributes.Dribbling.costs = [];
+    const results = optimizeAll(data, "dribbler", 0);
+    expect(results.map(result => result.archetype)).toEqual(["B", "A"]);
+    expect(results[0]).toEqual(optimize(data, "dribbler", 0));
+    expect(results.every(result => result.compared.join(",") === "A,B")).toBe(true);
   });
   it("rejects invalid budgets", () => {
     for (const budget of [-1, 1.5, 2001, NaN]) expect(() => optimize(fixture(), "defender", budget)).toThrow("AP");

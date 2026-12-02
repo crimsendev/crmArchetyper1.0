@@ -20,4 +20,6 @@ A possible FC 26 community source is [FC26 Player Career Build Planner](https://
 
 Each build uses a fixed priority profile, documented in `src/optimizer.ts`, applied consistently to final stats for every included archetype. Higher ratings have diminishing returns, encouraging a spread of useful stats; stars have separate heuristic weights. An exact multiple-choice dynamic program finds the highest score possible within the AP budget, including prerequisite upgrade steps. Ties prefer less AP, then the first listed archetype. The result is optimal for these chosen scoring rules and supplied data, not a proven measure of gameplay performance or an official EA formula. Only the listed archetypes are compared.
 
+The dashboard ranks the included archetypes using that same scoring method; select an alternative to inspect its allocation. The six attribute overview values are rounded, unweighted averages of the attributes in each group, not official in-game category or overall ratings. Changing the profile, budget or dataset clears the displayed results until a new build is generated.
+
 This is an independent fan project and is not affiliated with EA.
